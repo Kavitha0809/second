@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
-import Rectangle3463610 from "./Rectangle3463610.jsx";
-import Frame1272628497 from "./Frame1272628497.jsx";
+import SpotAwardForm from "./spot-award/SpotAwardForm.jsx";
+import SpotAwardHeader from "./spot-award/SpotAwardHeader.jsx";
 import QuotaDetails from "./QuotaDetails.jsx";
-import Frame1000007501 from "./Frame1000007501.jsx";
+import DepartmentRow from "./spot-award/DepartmentRow.jsx";
 
 const defaultData = {
   SpotAwardRequest: {
@@ -40,7 +40,7 @@ const defaultData = {
 
 const ui = {
   container: { padding: 16 },
-  title: { marginBottom: 12 },
+  title: { marginBottom: 0 },
   sectionLabel: { fontWeight: 600, marginBottom: 8, fontSize: 12, color: "#6B7280" },
   tableWrapper: {
     border: "1px solid #E5E7EB",
@@ -60,12 +60,16 @@ const ui = {
     background: "#f9fafb", 
     padding: "24px", 
     borderRadius: "8px",
-    marginTop: "16px"
+    marginTop: "0"
   },
 };
 
 function SpotAwardRow({ row, isSelected, onSelect }) {
   const computedBalance = useMemo(() => {
+    // For Data Source, return the provided AwardBalance directly
+    if (row.DepartmentName === "Data Source") {
+      return row.AwardBalance;
+    }
     const allowed = Number(row.AwardAllowed ?? 0);
     const issued = Number(row.AwardIssued ?? 0);
     const pipeline = Number(row.AwardInPipeline ?? 0);
@@ -75,7 +79,7 @@ function SpotAwardRow({ row, isSelected, onSelect }) {
   }, [row]);
 
   return (
-    <Frame1000007501
+    <DepartmentRow
       departmentName={row.DepartmentName}
       headCount={row.HeadCount}
       awardAllowed={row.AwardAllowed}
@@ -113,7 +117,7 @@ const SpotAwardRequest = ({ data = defaultData, onSelectionChange }) => {
   return (
     <div style={ui.container}>
       <div style={ui.title}>
-        <Frame1272628497 />
+        <SpotAwardHeader />
       </div>
 
       <div style={ui.greySection}>
@@ -146,7 +150,7 @@ const SpotAwardRequest = ({ data = defaultData, onSelectionChange }) => {
         </div>
 
         <div style={{ marginTop: 24 }}>
-          <Rectangle3463610 onSubmit={handleSubmit} />
+          <SpotAwardForm onSubmit={handleSubmit} />
         </div>
       </div>
     </div>

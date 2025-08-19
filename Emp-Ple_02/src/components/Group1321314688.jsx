@@ -1,7 +1,7 @@
 import React from "react";
-import styles from "./Group1321314688.module.css";
+import styles from "./NoteBadge.module.css";
 
-const Group1321314688 = () => {
+const NoteBadge = () => {
   return (
     <div className={styles.root} aria-label="Note">
       <div className={styles.icon}>
@@ -15,4 +15,4 @@ const Group1321314688 = () => {
   );
 };
 
-export default Group1321314688; 
+export default NoteBadge;

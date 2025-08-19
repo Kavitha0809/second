@@ -1,0 +1,44 @@
+.container {
+  width: 835px;
+  height: 47px;
+  background: #eeeeee;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  position: relative;
+}
+
+.frame {
+  width: 811px;
+  height: 23px;
+  padding: 12px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selectText {
+  color: #333333;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 1.5%;
+  font-family: "Samsung InterFace", sans-serif;
+}
+
+.chevronContainer {
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chevronIcon {
+  width: 13px;
+  height: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

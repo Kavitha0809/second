@@ -1,7 +1,7 @@
 .rectangle {
   background: #f9fafb;
   border-radius: 10px;
-  padding: 24px 24px 24px 24px;
+  padding: 32px;
 }
 
 .inner {
@@ -20,14 +20,14 @@
   color: #111827;
   font-weight: 600;
   font-size: 16px;
-  margin-top: 16px;
-  margin-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 24px;
 }
 
 .fieldGroup {
   width: 100%;
   max-width: 600px;
-  margin-bottom: 16px;
+  margin-bottom: 32px;
 }
 
 .label {
@@ -35,7 +35,7 @@
   font-weight: 600;
   font-size: 14px;
   line-height: 1.5;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .inputFrame {
@@ -45,6 +45,7 @@
   height: 48px;
   display: flex;
   align-items: center;
+  margin-bottom: 16px;
 }
 
 .input {
@@ -60,4 +61,12 @@
 
 .input::placeholder {
   color: rgba(0, 0, 0, 0.5);
+}
+
+.sectionTitle {
+  color: #111827;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 32px 0 12px 0;
 } 
