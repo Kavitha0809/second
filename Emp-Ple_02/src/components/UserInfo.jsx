@@ -1,6 +1,7 @@
 import React from "react";
 import "../styles/UserInfo.css";
 import RequiredInfo from "./RequiredInfo";
+import DotIcon from "../assets/svg/dot.svg";
 
 const UserInfo = ({
   name,
@@ -16,6 +17,7 @@ const UserInfo = ({
         <div className="user-name" onClick={onNameClick}>
           {name}
         </div>
+        <img src={DotIcon} alt="separator" className="dot-icon" />
         <div className="user-gen-id">Gen ID: {genId}</div>
       </div>
       <div className="user-email" onClick={onEmailClick}>

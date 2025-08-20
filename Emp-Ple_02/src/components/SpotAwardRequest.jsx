@@ -44,7 +44,8 @@ const ui = {
   sectionLabel: { fontWeight: 600, marginBottom: 8, fontSize: 12, color: "#6B7280" },
   tableWrapper: {
     border: "1px solid #E5E7EB",
-    borderRadius: 8,
+    borderTop: "none",
+    borderRadius: "0 0 8px 8px",
     overflow: "hidden",
     background: "#fff",
   },
@@ -66,7 +67,6 @@ const ui = {
 
 function SpotAwardRow({ row, isSelected, onSelect }) {
   const computedBalance = useMemo(() => {
-    // For Data Source, return the provided AwardBalance directly
     if (row.DepartmentName === "Data Source") {
       return row.AwardBalance;
     }
@@ -96,22 +96,33 @@ const SpotAwardRequest = ({ data = defaultData, onSelectionChange }) => {
   const initialRows = useMemo(() => data?.SpotAwardRequest?.QuotaDetails ?? [], [data]);
   const [rows, setRows] = useState(initialRows);
 
-  const selectedDepartmentName = useMemo(() => {
-    const selected = rows.find((r) => r.Selected);
-    return selected ? selected.DepartmentName : undefined;
+  const selectedDepartmentNames = useMemo(() => {
+    return rows.filter((r) => r.Selected).map((r) => r.DepartmentName);
   }, [rows]);
 
   function handleSelect(departmentName) {
     setRows((prev) =>
-      prev.map((r) => ({ ...r, Selected: r.DepartmentName === departmentName }))
+      prev.map((r) =>
+        r.DepartmentName === departmentName ? { ...r, Selected: !r.Selected } : r
+      )
     );
     if (onSelectionChange) {
-      onSelectionChange(departmentName);
+      const next = rows
+        .map((r) =>
+          r.DepartmentName === departmentName ? { ...r, Selected: !r.Selected } : r
+        )
+        .filter((r) => r.Selected)
+        .map((r) => r.DepartmentName);
+      onSelectionChange(next);
     }
   }
 
-  function handleSubmit() {
-    console.log("Submitted Spot Award Request", selectedDepartmentName);
+  function handleSubmit(formData) {
+    console.log("Submitted Spot Award Request", {
+      selectedDepartments: selectedDepartmentNames,
+      formData: formData,
+    });
+    alert("Spot Award Request submitted successfully!");
   }
 
   return (
@@ -122,7 +133,6 @@ const SpotAwardRequest = ({ data = defaultData, onSelectionChange }) => {
 
       <div style={ui.greySection}>
         <QuotaDetails />
-
         <div style={ui.tableWrapper}>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <thead>

@@ -1,11 +1,8 @@
-import React, { useState } from "react";
-import styles from "./AwardReceivedQuestion.module.css";
+import React from "react";
+import styles from "../../styles/AwardReceivedQuestion.module.css";
 
-const AwardReceivedQuestion = ({ onSelectionChange }) => {
-  const [selectedOption, setSelectedOption] = useState("yes");
-
+const AwardReceivedQuestion = ({ selectedOption, onSelectionChange }) => {
   const handleOptionChange = (option) => {
-    setSelectedOption(option);
     if (onSelectionChange) {
       onSelectionChange(option);
     }

@@ -54,6 +54,8 @@
   text-align: left;
 }
 
+.page-title-suffix { font-size: 14px; font-weight: 500; color: #4b5563; }
+
 .clock-icon {
   display: flex;
   align-items: center;

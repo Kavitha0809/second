@@ -1,25 +1,23 @@
-import React, { useState } from "react";
-import styles from "./EmployeeAndJustification.module.css";
-import JustificationSelect from "./JustificationSelect.jsx";
+import React from "react";
+import styles from "../../styles/EmployeeAndJustification.module.css";
 
-const EmployeeAndJustification = ({ onEmployeeNameChange, onJustificationChange }) => {
-  const [employeeName, setEmployeeName] = useState("");
-  const [justification, setJustification] = useState("");
-  const [showError, setShowError] = useState(false);
-
+const EmployeeAndJustification = ({ 
+  employeeName, 
+  justification, 
+  onEmployeeNameChange, 
+  onJustificationChange,
+  employeeError,
+  justificationError,
+}) => {
   const handleEmployeeNameChange = (e) => {
     const value = e.target.value;
-    setEmployeeName(value);
     if (onEmployeeNameChange) {
       onEmployeeNameChange(value);
     }
-    if (value.trim()) {
-      setShowError(false);
-    }
   };
 
-  const handleJustificationChange = (value) => {
-    setJustification(value);
+  const handleJustificationChange = (e) => {
+    const value = e.target.value;
     if (onJustificationChange) {
       onJustificationChange(value);
     }
@@ -31,16 +29,19 @@ const EmployeeAndJustification = ({ onEmployeeNameChange, onJustificationChange 
       <div className={styles.leftSection}>
         <div className={styles.label}>Employee Name</div>
         <div className={styles.inputContainer}>
-          <div className={styles.inputFrame}>
+          <div className={`${styles.inputFrame} ${styles.narrow}`}>
             <input
               className={styles.input}
               type="text"
-              placeholder="Chandra Sekhar Mudhragiri Guru"
+              placeholder="Enter Employee Name"
               value={employeeName}
               onChange={handleEmployeeNameChange}
               aria-label="Employee Name"
             />
           </div>
+          {employeeError ? (
+            <div className={styles.errorMessage + " visible"}>{employeeError}</div>
+          ) : null}
         </div>
       </div>
 
@@ -48,13 +49,18 @@ const EmployeeAndJustification = ({ onEmployeeNameChange, onJustificationChange 
       <div className={styles.rightSection}>
         <div className={styles.label}>Justification For Nomination</div>
         <div className={styles.inputContainer}>
-          <JustificationSelect
-            onSelectionChange={handleJustificationChange}
-            options={["Test", "Outstanding Performance", "Innovation", "Leadership", "Team Collaboration"]}
-          />
-        </div>
-        <div className={`${styles.errorMessage} ${showError ? styles.visible : ""}`}>
-          please fill the field
+          <div className={styles.textareaFrame}>
+            <textarea
+              className={styles.textarea}
+              placeholder="Enter justification..."
+              value={justification}
+              onChange={handleJustificationChange}
+              aria-label="Justification"
+            />
+          </div>
+          {justificationError ? (
+            <div className={styles.errorMessage + " visible"}>{justificationError}</div>
+          ) : null}
         </div>
       </div>
     </div>

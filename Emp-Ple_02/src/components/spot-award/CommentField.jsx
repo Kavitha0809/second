@@ -1,13 +1,10 @@
-import React, { useState } from "react";
-import styles from "./CommentField.module.css";
+import React from "react";
+import styles from "../../styles/CommentField.module.css";
 
-const CommentField = ({ onCommentChange, maxChars = 500 }) => {
-  const [comment, setComment] = useState("Need Proxy Approval for Design Reference");
-
+const CommentField = ({ comment, onCommentChange, maxChars = 500 }) => {
   const handleCommentChange = (e) => {
     const value = e.target.value;
     if (value.length <= maxChars) {
-      setComment(value);
       if (onCommentChange) {
         onCommentChange(value);
       }
@@ -21,7 +18,7 @@ const CommentField = ({ onCommentChange, maxChars = 500 }) => {
         <div className={styles.inputFrame}>
           <textarea
             className={styles.textarea}
-            placeholder="Need Proxy Approval for Design Reference"
+            placeholder="Enter your comment here..."
             value={comment}
             onChange={handleCommentChange}
             maxLength={maxChars}

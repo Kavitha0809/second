@@ -1,28 +1,52 @@
 import React, { useState } from "react";
-import styles from "./SpotAwardForm.module.css";
+import styles from "../../styles/SpotAwardForm.module.css";
 import EmployeeAndJustification from "./EmployeeAndJustification.jsx";
-import AwardReceivedQuestion from "./AwardReceivedQuestion.jsx";
-import CommentField from "./CommentField.jsx";
+import Confirm from "../Confirm.jsx";
+import ViewPolicies from "./ViewPolicies.jsx";
 
 const SpotAwardForm = ({ onSubmit }) => {
-  const [employeeName, setEmployeeName] = useState("");
-  const [justification, setJustification] = useState("");
-  const [awardReceived, setAwardReceived] = useState("yes");
-  const [comment, setComment] = useState("");
+  const [employeeName, setEmployeeName] = useState("Enter Employee Name");
+  const [justification, setJustification] = useState("test");
+
+  const resetForm = () => {
+    setEmployeeName("Enter Employee Name");
+    setJustification("test");
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (onSubmit) {
+      onSubmit({
+        employeeName,
+        justification,
+      });
+    }
+
+    // Reset form after submission
+    resetForm();
+  };
 
   return (
-    <div className={styles.rectangle}>
+    <form onSubmit={handleSubmit} className={styles.rectangle}>
       <div className={styles.inner}>
         <EmployeeAndJustification
+          employeeName={employeeName}
+          justification={justification}
           onEmployeeNameChange={setEmployeeName}
           onJustificationChange={setJustification}
         />
-        <div style={{ marginBottom: 16 }}>
-          <AwardReceivedQuestion onSelectionChange={setAwardReceived} />
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 16, width: "100%" }}>
+          <div style={{ marginTop: 28 }}>
+            <ViewPolicies onClick={() => { /* open policies modal or link */ }} />
+          </div>
+          <div style={{ marginLeft: "auto" }}>
+            <Confirm label="Submit" onClick={handleSubmit} />
+          </div>
         </div>
-        <CommentField onCommentChange={setComment} />
       </div>
-    </div>
+    </form>
   );
 };
 

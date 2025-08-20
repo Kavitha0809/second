@@ -3,7 +3,7 @@ import "../styles/Avatars.css";
 import Header from "./Header";
 import EmployeeProfile from "./EmployeeProfile";
 import RequiredInfo from "./RequiredInfo";
-import TrainingVideos from "./Spotaward";
+import SpotAwardRequest from "./SpotAwardRequest";
 
 const Avatars = () => {
   // Event handlers for all clickable components
@@ -75,7 +75,7 @@ const Avatars = () => {
     <div className="avatars-container">
       <Header
         breadcrumb="My Workspace > Spot Award"
-        title="Spot Award Request - (Initiate)"
+        title={<><span>Spot Award Request</span> <span className="page-title-suffix">- (GH Initiator)</span></>}
         onBackClick={handleBackClick}
         onClockClick={handleClockClick}
       />
@@ -93,7 +93,7 @@ const Avatars = () => {
 
       <RequiredInfo onClick={handleRequiredInfoClick} />
 
-      <TrainingVideos />
+      <SpotAwardRequest />
     </div>
   );
 };

@@ -4,7 +4,7 @@ import viteLogo from "/vite.svg";
 import "./App.css";
 import Navbar from "./components/Navbar.jsx";
 import Avatars from "./components/Avatars.jsx";
-import SpotAwardRequest from "./components/Spotaward.jsx";
+import SpotAwardRequest from "./components/SpotAwardRequest.jsx";
 
 function App() {
   const [count, setCount] = useState(0);
